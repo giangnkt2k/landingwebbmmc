@@ -1,0 +1,92 @@
+# Docker Compose for BM Agency Website
+# For production deployment on VPS with aaPanel
+version: "3.8"
+
+services:
+  # BM Agency Website - Next.js Application
+  bm-agency-website:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bm-agency-website
+    restart: unless-stopped
+
+    # Port mapping - Internal port 3000 maps to host port 3001
+    ports:
+      - "3001:3000"
+
+    # Environment variables for production
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+
+    # Production environment file
+    env_file:
+      - .env.production
+
+    # Health check configuration
+    healthcheck:
+      test:
+        ["CMD", "curl", "-f", "http://localhost:3000/dich-vu-xay-dung-website"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+    # Resource limits for VPS optimization
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+        reservations:
+          cpus: "0.25"
+          memory: 256M
+
+    # Network configuration
+    networks:
+      - bm-agency-network
+
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Nginx reverse proxy (optional - if not using aaPanel's built-in proxy)
+  nginx:
+    image: nginx:alpine
+    container_name: bm-agency-nginx
+    restart: unless-stopped
+
+    # Only expose if aaPanel doesn't handle reverse proxy
+    # ports:
+    #   - "80:80"
+    #   - "443:443"
+
+    # Nginx configuration
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./docker/ssl:/etc/nginx/ssl:ro
+
+    # Depends on the main app
+    depends_on:
+      bm-agency-website:
+        condition: service_healthy
+
+    networks:
+      - bm-agency-network
+
+# Custom network for container communication
+networks:
+  bm-agency-network:
+    driver: bridge
+    name: bm-agency-network
+
+# Named volumes (if needed for data persistence)
+volumes:
+  bm-agency-logs:
+    name: bm-agency-logs

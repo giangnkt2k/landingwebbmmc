@@ -1,0 +1,361 @@
+@import "tailwindcss";
+
+:root {
+  /* BM Agency Design Tokens */
+  --bg-primary: #0d0f14;
+  --bg-secondary: #141824;
+  --text-primary: #ffffff;
+  --text-secondary: #aeb3c2;
+  --accent: #00d4ff;
+  --gradient-primary: linear-gradient(
+    135deg,
+    #1da1f2 0%,
+    #7b3fe4 50%,
+    #181618 100%
+  );
+  --radius-card: 16px;
+  --radius-button-75: 10px;
+  --max-width: 1200px;
+  --gutter: 24px;
+  --mobile-pad: 20px;
+
+  /* Legacy variables for compatibility */
+  --background: var(--bg-primary);
+  --foreground: var(--text-primary);
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Scroll snap for better section navigation */
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 80px; /* Account for header if exists */
+  /* Enhance scroll smoothness */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 212, 255, 0.3) rgba(20, 24, 36, 0.5);
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  /* Enhanced smooth scrolling */
+  overscroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch; /* iOS smooth scrolling */
+}
+
+/* Custom Scrollbar for WebKit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(20, 24, 36, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.3);
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.5);
+}
+
+/* Smooth Section Transitions */
+.section-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+.section-divider {
+  height: 120px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Enhanced Scroll Snap Points */
+.scroll-snap-start {
+  scroll-snap-align: start;
+  scroll-snap-margin-top: 80px; /* Offset for smooth landing */
+}
+
+/* Smooth Scrolling Enhancements */
+@media (prefers-reduced-motion: no-preference) {
+  * {
+    scroll-behavior: smooth;
+  }
+
+  /* Enhanced CSS for smoother scrolling */
+  html {
+    scroll-snap-type: y proximity;
+    scroll-padding-top: 80px;
+  }
+
+  /* Optimize scroll performance */
+  body,
+  html {
+    overscroll-behavior: smooth;
+    scroll-timeline-axis: block;
+  }
+}
+
+/* Gradient Fade Transitions */
+.gradient-fade-1 {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(20, 24, 36, 0.3) 30%,
+    rgba(20, 24, 36, 0.6) 70%,
+    rgba(20, 24, 36, 0.9) 100%
+  );
+}
+
+.gradient-fade-2 {
+  background: linear-gradient(
+    180deg,
+    rgba(20, 24, 36, 0.9) 0%,
+    rgba(13, 15, 20, 0.6) 30%,
+    rgba(13, 15, 20, 0.3) 70%,
+    transparent 100%
+  );
+}
+
+.gradient-fade-3 {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 212, 255, 0.05) 20%,
+    rgba(0, 212, 255, 0.1) 50%,
+    rgba(0, 212, 255, 0.05) 80%,
+    transparent 100%
+  );
+}
+
+.gradient-fade-4 {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(29, 161, 242, 0.1) 25%,
+    rgba(123, 63, 228, 0.1) 75%,
+    transparent 100%
+  );
+}
+
+.gradient-fade-5 {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(20, 24, 36, 0.4) 25%,
+    rgba(13, 15, 20, 0.6) 50%,
+    rgba(20, 24, 36, 0.4) 75%,
+    transparent 100%
+  );
+}
+
+.gradient-fade-6 {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 212, 255, 0.08) 30%,
+    rgba(0, 212, 255, 0.12) 70%,
+    transparent 100%
+  );
+}
+
+.gradient-fade-7 {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(20, 24, 36, 0.5) 50%,
+    rgba(13, 15, 20, 0.8) 100%
+  );
+}
+
+/* BM Agency Component Classes */
+.bg-primary {
+  background-color: var(--bg-primary);
+}
+
+.bg-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.bg-gradient-primary {
+  background: var(--gradient-primary);
+}
+
+.button-75-primary {
+  background: var(--gradient-primary);
+  color: var(--text-primary);
+  font-weight: 600;
+  border-radius: var(--radius-button-75);
+  height: 52px;
+  padding: 0 32px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.button-75-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(29, 161, 242, 0.3);
+}
+
+.button-75-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  font-weight: 600;
+  border-radius: var(--radius-button-75);
+  height: 52px;
+  padding: 0 32px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+}
+
+.button-75-secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.card {
+  background: var(--bg-secondary);
+  padding: 32px;
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(29, 161, 242, 0.1);
+}
+
+.container-max {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+@media (max-width: 768px) {
+  .container-max {
+    padding: 0 var(--mobile-pad);
+  }
+}
+
+/* From Uiverse.io by SujitAdroja */
+.button-75 {
+  color: #ed3237;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 2px solid #ed3237;
+  padding: 10px 20px;
+  font-size: 17px;
+  cursor: pointer;
+  font-weight: bold;
+  background: transparent;
+  position: relative;
+  transition: all 1s;
+  overflow: hidden;
+}
+
+.button-75:hover {
+  color: white;
+}
+
+.button-75::before {
+  content: "";
+  position: absolute;
+  height: 100%;
+  width: 0%;
+  top: 0;
+  left: -40px;
+  transform: skewX(45deg);
+  background-color: #ed3237;
+  z-index: -1;
+  transition: all 1s;
+}
+
+.button-75:hover::before {
+  width: 160%;
+}
+
+.panel {
+  width: 100%;
+  height: 100vh;
+}
+.glass-card {
+  background: rgba(20, 24, 36, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Hiệu ứng viền sáng khi hover cho Glass Card */
+.glass-card:hover {
+  border-color: rgba(0, 212, 255, 0.3);
+  background: rgba(20, 24, 36, 0.8);
+}
+.cta-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(20, 30, 60, 0.6) 0%,
+    rgba(15, 20, 35, 0.8) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.info-pill {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+.border-high-contrast {
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+.bg-high-contrast {
+  background: rgba(13, 15, 20, 0.98) !important;
+  backdrop-filter: blur(20px) saturate(200%) contrast(130%) !important;
+}

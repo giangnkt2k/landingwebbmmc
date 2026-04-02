@@ -1,0 +1,9 @@
+export { default as HeroSection } from "./HeroSection";
+export { default as AboutSection } from "./AboutSection";
+export { default as ProjectsSection } from "./ProjectsSection";
+export { default as BlogSection } from "./BlogSection";
+export { default as ProblemsOfClientSection } from "./ProblemsOfClientSection";
+export { default as SituationSection } from "./SituationSection";
+export { default as ProceduceSection } from "./ProceduceSection";
+export { default as PriceTableSection } from "./PriceTableSection";
+export { default as FormContactSection } from "./FormContactSection";
